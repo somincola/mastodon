@@ -107,7 +107,9 @@ PY
   mv "$backup/mastodon_production.dump.partial" "$backup/mastodon_production.dump"
   docker exec -i mastodon-db-1 pg_restore --list < "$backup/mastodon_production.dump" > "$backup/dump-toc.txt"
   grep -q 'TABLE DATA public statuses' "$backup/dump-toc.txt"
-  docker exec mastodon-db-1 pg_dumpall --globals-only -U mastodon > "$backup/postgres-globals.sql"
+  # Use the existing database superuser only for cluster-wide globals.
+  docker exec --user postgres mastodon-db-1 pg_dumpall --globals-only --no-password -U postgres > "$backup/postgres-globals.sql.partial"
+  mv "$backup/postgres-globals.sql.partial" "$backup/postgres-globals.sql"
   docker exec mastodon-redis-1 redis-cli --rdb /tmp/mastodon-before-deploy.rdb
   docker exec mastodon-redis-1 redis-check-rdb /tmp/mastodon-before-deploy.rdb
   docker cp mastodon-redis-1:/tmp/mastodon-before-deploy.rdb "$backup/redis.rdb"
