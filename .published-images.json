@@ -1,5 +1,5 @@
 {
-  "version": "v5.0.1",
-  "web": "sha256:521af5ddecc414b1d3c04919e66f4148608c910a3f4881a362e4db54bae504fe",
-  "streaming": "sha256:a4623931f4d030fdf8059cc79cb033eeec0b666f6c5c38ec52826f79cde36d26"
+  "version": "v5.0.2",
+  "web": "sha256:e5c01228dae23e662c509be991482d9a3cd0e1557331e239eede03f282683e04",
+  "streaming": "sha256:d24793cc99aa85b0af534916601b3e8c7ff81dca0744a6774a14c026fe64ffa6"
 }
